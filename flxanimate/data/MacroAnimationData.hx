@@ -1,25 +1,42 @@
+
 package flxanimate.data;
+
+#if macro
+import haxe.macro.Expr;
+#end
 
 class MacroAnimationData
 {
-	public static macro function getFieldBool(abstracto:ExprOf<Dynamic>, things:Array<String>):ExprOf<Dynamic>
+	public static macro function getFieldBool(
+		abstracto:ExprOf<Dynamic>,
+		things:Array<String>
+	):ExprOf<Dynamic>
 	{
 		#if macro
-		if(things.length == 0)
+		if (things == null || things.length == 0)
 			return macro null;
-		// this != null ? this.N ?? this.name : null;
+
 		var field = things.shift();
-		var nullCoalesce = macro obj.$field;
+
+		var nullCoalesce:Expr = macro obj.$field;
+
 		for (thing in things)
 		{
-			nullCoalesce = macro $nullCoalesce ? obj.$thing;
+			nullCoalesce = macro ($nullCoalesce != null ? $nullCoalesce : obj.$thing);
 		}
 
-		return macro {
+		return macro
+		{
 			var obj:Dynamic = $abstracto;
-			var res:Dynamic = obj != null ? $nullCoalesce : null;
+
+			var res:Dynamic = obj != null
+				? $nullCoalesce
+				: null;
+
 			res;
 		};
+		#else
+		return macro null;
 		#end
 	}
 }

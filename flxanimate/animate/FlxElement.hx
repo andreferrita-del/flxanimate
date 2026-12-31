@@ -21,7 +21,7 @@ class FlxElement extends FlxObject implements IFlxDestroyable
 
 	/**
 	 * All the other parameters that are exclusive to the symbol.
-     * @see verify
+	 * @see verify
 	 */
 	public var symbol(default, null):SymbolParameters = null;
 
@@ -172,7 +172,10 @@ class FlxElement extends FlxObject implements IFlxDestroyable
 			else if (values.length >= 6)
 			{
 				for (i in 0...6)
-					result[i] = values[i];
+				{
+					if (values[i] != null)
+						result[i] = values[i];
+				}
 			}
 
 			return result;
@@ -180,7 +183,7 @@ class FlxElement extends FlxObject implements IFlxDestroyable
 
 		for (i in 0...matrixNames.length)
 		{
-			var value = Reflect.field(data, matrixNames[i]);
+			var value:Dynamic = Reflect.field(data, matrixNames[i]);
 
 			if (value != null)
 				result[i] = value;
@@ -190,7 +193,7 @@ class FlxElement extends FlxObject implements IFlxDestroyable
 	}
 
 	/**
-	 * Reads the first frame without using the null-coalescing operator.
+	 * Reads the first frame.
 	 */
 	static function readFirstFrame(value:Dynamic):Int
 	{
@@ -278,8 +281,8 @@ class FlxElement extends FlxObject implements IFlxDestroyable
 			if (transformPoint != null)
 			{
 				params.transformationPoint = FlxPoint.weak(
-					transformPoint.x,
-					transformPoint.y
+					transformPoint.x == null ? 0 : transformPoint.x,
+					transformPoint.y == null ? 0 : transformPoint.y
 				);
 			}
 			else
@@ -399,8 +402,8 @@ class FlxElement extends FlxObject implements IFlxDestroyable
 			if (transformPoint != null)
 			{
 				params.transformationPoint = FlxPoint.weak(
-					transformPoint.x,
-					transformPoint.y
+					transformPoint.x == null ? 0 : transformPoint.x,
+					transformPoint.y == null ? 0 : transformPoint.y
 				);
 			}
 			else

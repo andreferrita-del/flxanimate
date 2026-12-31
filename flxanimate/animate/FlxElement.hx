@@ -276,13 +276,16 @@ class FlxElement extends FlxObject implements IFlxDestroyable
 
 			params.name = element.SI.SN;
 
-			var transformPoint = element.SI.TRP;
+			var transformPoint:Dynamic = element.SI.TRP;
 
 			if (transformPoint != null)
 			{
+				var tx:Dynamic = Reflect.field(transformPoint, "x");
+				var ty:Dynamic = Reflect.field(transformPoint, "y");
+
 				params.transformationPoint = FlxPoint.weak(
-					transformPoint.x == null ? 0 : transformPoint.x,
-					transformPoint.y == null ? 0 : transformPoint.y
+					tx == null ? 0.0 : (cast tx : Float),
+					ty == null ? 0.0 : (cast ty : Float)
 				);
 			}
 			else
@@ -314,11 +317,14 @@ class FlxElement extends FlxObject implements IFlxDestroyable
 
 		if (pos != null)
 		{
-			if (pos.x != null)
-				posX = pos.x;
+			var px:Dynamic = Reflect.field(pos, "x");
+			var py:Dynamic = Reflect.field(pos, "y");
 
-			if (pos.y != null)
-				posY = pos.y;
+			if (px != null)
+				posX = cast px;
+
+			if (py != null)
+				posY = cast py;
 		}
 
 		var bitmapName:String;
@@ -397,13 +403,16 @@ class FlxElement extends FlxObject implements IFlxDestroyable
 
 			params.name = element.SI.SN;
 
-			var transformPoint = element.SI.TRP;
+			var transformPoint:Dynamic = element.SI.TRP;
 
 			if (transformPoint != null)
 			{
+				var tx:Dynamic = Reflect.field(transformPoint, "x");
+				var ty:Dynamic = Reflect.field(transformPoint, "y");
+
 				params.transformationPoint = FlxPoint.weak(
-					transformPoint.x == null ? 0 : transformPoint.x,
-					transformPoint.y == null ? 0 : transformPoint.y
+					tx == null ? 0.0 : (cast tx : Float),
+					ty == null ? 0.0 : (cast ty : Float)
 				);
 			}
 			else

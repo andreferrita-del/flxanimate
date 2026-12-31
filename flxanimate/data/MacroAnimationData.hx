@@ -12,7 +12,7 @@ class MacroAnimationData
 		var nullCoalesce = macro obj.$field;
 		for (thing in things)
 		{
-			nullCoalesce = macro $nullCoalesce ?? obj.$thing;
+			nullCoalesce = macro $nullCoalesce ? obj.$thing;
 		}
 
 		return macro {
